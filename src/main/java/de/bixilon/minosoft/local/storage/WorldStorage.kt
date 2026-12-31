@@ -13,9 +13,31 @@
 
 package de.bixilon.minosoft.local.storage
 
+import de.bixilon.minosoft.data.entities.entities.player.local.LocalPlayerEntity
 import de.bixilon.minosoft.data.world.World
+import de.bixilon.minosoft.data.world.chunk.chunk.Chunk
+import de.bixilon.minosoft.data.world.chunk.chunk.ChunkData
+import de.bixilon.minosoft.data.world.positions.ChunkPosition
 
 interface WorldStorage {
 
     fun load(world: World)
+
+    /**
+     * @return the stored blocks, or null if the chunk was never stored and should be generated
+     */
+    fun loadChunk(position: ChunkPosition): ChunkData? = null
+
+    /**
+     * Called before a chunk is removed from the world
+     * @return false if the chunk could not be stored and has to stay in the world
+     */
+    fun unloadChunk(chunk: Chunk): Boolean = true
+
+    /**
+     * @return true if the player was restored, false if it is new in this world
+     */
+    fun loadPlayer(player: LocalPlayerEntity): Boolean = false
+
+    fun save(player: LocalPlayerEntity) = Unit
 }

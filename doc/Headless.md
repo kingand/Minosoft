@@ -29,13 +29,20 @@ Common options:
 
 ### Local
 
-| Argument            | Description                  | Example                 | Default  |
-|---------------------|------------------------------|-------------------------|----------|
-| `--local`           | Set connection mode to local | -                       | -        |
-| `--world-generator` | Type of the world generator  | `debug`, `flat`, `void` | `debug`  |
-| `--world-storage`   | Type of the world storage    | `debug`, `memory`       | `memory` |
+| Argument            | Description                                      | Example                   | Default                                    |
+|---------------------|--------------------------------------------------|---------------------------|--------------------------------------------|
+| `--local`           | Set connection mode to local                     | -                         | -                                          |
+| `--world-generator` | Type of the world generator                      | `debug`, `flat`, `void`   | `flat`                                     |
+| `--world-storage`   | Type of the world storage                        | `debug`, `memory`, `disk` | `disk` (`debug` for the `debug` generator) |
+| `--world-name`      | Name of the saved world, only used with `disk`   | `castle`                  | Name of the world generator                |
 
 Example: `java -jar Minosoft.jar --local`
+
+#### Saved worlds
+
+With `disk`, each world is a folder in `worlds` in the minosoft home folder (on macOS `~/Library/Application Support/Minosoft/worlds`). To back up a world, copy its folder. To start over, delete it or use a new `--world-name`. With `memory`, everything is gone when the game closes.
+
+It contains the blocks of all chunks that were changed, the position of the player and its inventory. Chunks without changes are generated again. The format is specific to this fork, the original game can not open these worlds. A file that can not be read completely is copied to `<name>.bak` before it is replaced. Do not open the same world twice at the same time, the game that saves last wins.
 
 ### Server
 

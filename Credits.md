@@ -3,7 +3,7 @@
 ## About this fork
 
 [Minosoft](https://gitlab.bixilon.de/bixilon/minosoft) was created by Moritz Zwerger (Bixilon) and its [contributors](https://github.com/Bixilon/Minosoft/graphs/contributors).
-This is an unofficial fork by [kingand](https://github.com/kingand), who added the [wonders](/doc/Wonders.md) with the help of Claude (an AI assistant by Anthropic). The files that were added say so in their header.
+This is an unofficial fork by [kingand](https://github.com/kingand), who added the [wonders](/doc/Wonders.md) and the saving of local worlds with the help of Claude (an AI assistant by Anthropic). The files that were added say so in their header.
 
 Everything below is from the original project.
 

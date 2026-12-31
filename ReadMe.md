@@ -3,11 +3,11 @@
 > **This is an unofficial fork.** The original [Minosoft](https://gitlab.bixilon.de/bixilon/minosoft) ([GitHub](https://github.com/Bixilon/Minosoft)) was created by Moritz Zwerger (Bixilon) and its contributors, and all credit for the client goes to them.
 > This fork is not affiliated with or endorsed by them. Please report problems with this fork here and not to the original project.
 >
-> **What is different:** kingand added [wonders](/doc/Wonders.md) in December 2026. They are small surprises that appear while playing, such as rainbows, unicorns, flying piglets, dinosaurs and a friendly dragon. Everything else is the work of the original project.
+> **What is different:** kingand added [wonders](/doc/Wonders.md) in December 2026. They are small surprises that appear while playing, such as rainbows, unicorns, flying piglets, dinosaurs and a friendly dragon. Local worlds are now also saved to disk. Everything else is the work of the original project.
 >
 > Like the original, this fork is licensed under the [GPLv3](/LICENSE.md). The rest of this document is the original readme, so "I" is Moritz Zwerger. Its download links and badges belong to the original project and do not contain the wonders.
 >
-> To try it, install Java 11+, clone this repository and run `./gradlew run --args="--local --no-eros"`. This opens a flat local world, no server is needed. The world is not saved when you close the game. Press `F7` to see a wonder immediately.
+> To try it, install Java 11+, clone this repository and run `./gradlew run --args="--local --no-eros"`. This opens a flat local world, no server is needed. The world and your position are saved regularly and when you close the game. [doc/Headless.md](/doc/Headless.md#saved-worlds) describes where they are stored and how to have more than one world. Press `F7` to see a wonder immediately.
 
 [<img src="https://shields-io.bixilon.de/matrix/minosoft:matrix.org?style=for-the-badge">](https://matrix.to/#/#minosoft:matrix.org)
 <img src="https://shields-io.bixilon.de/gitlab/pipeline-status/bixilon/minosoft?branch=master&gitlab_url=https%3A%2F%2Fgitlab.bixilon.de&style=for-the-badge">

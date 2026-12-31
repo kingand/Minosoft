@@ -14,6 +14,7 @@
 package de.bixilon.minosoft.local
 
 import de.bixilon.minosoft.data.world.chunk.ChunkUtil.isInViewDistance
+import de.bixilon.minosoft.data.world.chunk.chunk.Chunk
 import de.bixilon.minosoft.data.world.positions.ChunkPosition
 import de.bixilon.minosoft.local.generator.ChunkBuilder
 import de.bixilon.minosoft.local.generator.ChunkGenerator
@@ -45,14 +46,15 @@ class LocalChunkManager(
 
     private fun unloadAll(center: ChunkPosition, distance: Int) {
         session.world.lock.lock()
-        val unload: MutableSet<ChunkPosition> = mutableSetOf()
-        for ((position, _) in session.world.chunks.chunks.unsafe) {
+        val unload: MutableSet<Chunk> = mutableSetOf()
+        for ((position, chunk) in session.world.chunks.chunks.unsafe) {
             if (position.isInViewDistance(distance, center)) continue
-            unload += position
+            unload += chunk
         }
         session.world.lock.unlock()
-        for (position in unload) {
-            session.world.chunks.unload(position)
+        for (chunk in unload) {
+            if (!storage.unloadChunk(chunk)) continue
+            session.world.chunks.unload(chunk.position)
         }
     }
 
@@ -67,7 +69,10 @@ class LocalChunkManager(
 
                 generator.generate(builder)
 
-                session.world.chunks.update(position, builder.toData(), false)
+                val data = builder.toData()
+                storage.loadChunk(position)?.let { data.blocks = it.blocks; data.entities = it.entities }
+
+                session.world.chunks.update(position, data, false)
             }
         }
     }
