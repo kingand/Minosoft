@@ -1,5 +1,12 @@
 # Credits
 
+## About this fork
+
+[Minosoft](https://gitlab.bixilon.de/bixilon/minosoft) was created by Moritz Zwerger (Bixilon) and its [contributors](https://github.com/Bixilon/Minosoft/graphs/contributors).
+This is an unofficial fork by [kingand](https://github.com/kingand), who added the [wonders](/doc/Wonders.md) with the help of Claude (an AI assistant by Anthropic). The files that were added say so in their header.
+
+Everything below is from the original project.
+
 ## Thanks to the following projects:
 
 - [Mojang](https://mojang.com) For the original game. Many people (including me) blame mojang for making "bad decisions". imho that is kind of true. I know the protocol is a mess at some point, but also genius on the other side. The thing is, minecraft is more than a protocol. While reversing the game, I saw so much stuff. The original game has around 20 Mib of code. That is immense. Every different particle behaves different and has so much thinking in it. It is incredible, that somebody thought, that the campfire particle has a velocity of 0.81 in y direction, etc

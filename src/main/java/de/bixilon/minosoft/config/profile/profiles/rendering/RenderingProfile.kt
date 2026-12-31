@@ -30,6 +30,7 @@ import de.bixilon.minosoft.config.profile.profiles.rendering.performance.Perform
 import de.bixilon.minosoft.config.profile.profiles.rendering.quality.QualityC
 import de.bixilon.minosoft.config.profile.profiles.rendering.sky.SkyC
 import de.bixilon.minosoft.config.profile.profiles.rendering.textures.TexturesC
+import de.bixilon.minosoft.config.profile.profiles.rendering.wonder.WonderC
 import de.bixilon.minosoft.config.profile.storage.ProfileStorage
 import de.bixilon.minosoft.data.registries.identified.Namespaces.minosoft
 import org.kordamp.ikonli.Ikon
@@ -57,6 +58,7 @@ class RenderingProfile(
     val textures = TexturesC(this)
     val quality = QualityC(this)
     val biome = BiomeC(this)
+    val wonder = WonderC(this)
 
 
     override fun toString(): String {
