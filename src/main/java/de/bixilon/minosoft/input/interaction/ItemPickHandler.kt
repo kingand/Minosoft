@@ -60,7 +60,13 @@ class ItemPickHandler(
         if (session.player.gamemode != Gamemodes.CREATIVE) {
             return
         }
-        val stack = getStack(copyNBT) ?: return
+        pick(getStack(copyNBT) ?: return)
+    }
+
+    /**
+     * Selects the stack in the hotbar, adds it if it is not there yet
+     */
+    fun pick(stack: ItemStack) {
         for (i in 0 until PlayerInventory.HOTBAR_SLOTS) {
             val slot = session.player.items.inventory.getHotbarSlot(i) ?: continue
             if (!slot.matches(stack)) {

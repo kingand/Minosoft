@@ -44,6 +44,14 @@ With `disk`, each world is a folder in `worlds` in the minosoft home folder (on 
 
 It contains the blocks of all chunks that were changed, the position of the player and its inventory. Chunks without changes are generated again. The format is specific to this fork, the original game can not open these worlds. A file that can not be read completely is copied to `<name>.bak` before it is replaced. Do not open the same world twice at the same time, the game that saves last wins.
 
+#### Block menu
+
+Press `E` to open it. Click a block to put it into the hotbar and select it, then close the menu with `E` or `Escape` and place the block with a right click. If the hotbar is full, the selected slot is replaced.
+
+Scroll with the mouse wheel, the arrow keys, page up/down or the bar on the right. To search, click the field at the top and type a part of the name, such as `red wool`. Your inventory is below the blocks. To throw an item away, pick it up and drop it on the blocks.
+
+The menu only exists in creative mode in local worlds. Blocks that this client can not draw or only places partly (e.g. banners, heads and shulker boxes) are not listed. Blocks are always placed in their default direction.
+
 ### Server
 
 | Argument    | Description                                | Example       | Default |
