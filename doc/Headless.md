@@ -65,7 +65,9 @@ The menu only exists in creative mode in local worlds. Blocks that this client c
 
 Blocks turn when they are placed, like in the original game. Most of them face you (e.g. furnaces and chests). Stairs, doors and beds point in the direction you look. Logs, torches, ladders and buttons follow the side you click. Click the upper half of a side, or the bottom of a block, to place slabs, stairs and trapdoors in the upper half.
 
-Two doors next to each other form a double door. Beds and doors are not placed if there is no space for their second half. Fences, glass panes and walls do not connect to their neighbors, stairs do not form corners and chests do not join.
+Two doors next to each other form a double door. Beds and doors are not placed if there is no space for their second half. Chests do not join.
+
+Fences, glass panes, iron bars and walls connect to each other and to solid blocks, and stairs form corners. This is updated when you place or break a block next to them. Blocks that were placed before this existed stay as they are until a block next to them changes. Minecraft versions before 1.13 are not supported.
 
 ### Server
 

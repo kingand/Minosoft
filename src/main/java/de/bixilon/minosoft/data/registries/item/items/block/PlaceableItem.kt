@@ -26,8 +26,10 @@ import de.bixilon.minosoft.data.registries.blocks.types.properties.ReplaceableBl
 import de.bixilon.minosoft.data.registries.blocks.types.properties.shape.collision.CollidableBlock
 import de.bixilon.minosoft.data.registries.blocks.types.properties.size.MultiSizeBlock
 import de.bixilon.minosoft.data.registries.item.handler.ItemInteractBlockHandler
+import de.bixilon.minosoft.data.registries.item.items.block.placement.BlockConnections
 import de.bixilon.minosoft.data.registries.item.items.block.placement.PlacementContext
 import de.bixilon.minosoft.input.interaction.InteractionResults
+import de.bixilon.minosoft.local.LocalConnection
 import de.bixilon.minosoft.protocol.network.session.play.PlaySession
 
 interface PlaceableItem : ItemInteractBlockHandler {
@@ -92,6 +94,7 @@ interface PlaceableItem : ItemInteractBlockHandler {
                 state.block.onPlace(session, placePosition, state, null) // TODO: block entity
             }
             // TODO: handle ReplaceableBlock::onDestroy
+            if (session.connection is LocalConnection) BlockConnections.update(world, placePosition) // servers do that on their own
         }
 
         state.block.soundGroup?.let { group ->

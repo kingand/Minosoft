@@ -17,9 +17,11 @@ import de.bixilon.kutil.concurrent.pool.DefaultThreadPool
 import de.bixilon.kutil.exception.Broken
 import de.bixilon.minosoft.data.registries.blocks.handler.entity.BlockBreakHandler
 import de.bixilon.minosoft.data.registries.blocks.state.BlockState
+import de.bixilon.minosoft.data.registries.item.items.block.placement.BlockConnections
 import de.bixilon.minosoft.data.registries.misc.event.world.handler.BlockDestroyedHandler
 import de.bixilon.minosoft.data.world.positions.BlockPosition
 import de.bixilon.minosoft.input.interaction.breaking.BreakHandler
+import de.bixilon.minosoft.local.LocalConnection
 import de.bixilon.minosoft.protocol.protocol.ProtocolVersions.V_19W34A
 import de.bixilon.minosoft.protocol.protocol.ProtocolVersions.V_22W11A
 
@@ -66,6 +68,7 @@ abstract class BreakingExecutor(protected val breaking: BreakHandler) {
             if (state.block is BlockBreakHandler) {
                 state.block.onBreak(session, position, state, null)  // TODO: block entity
             }
+            if (session.connection is LocalConnection) BlockConnections.update(session.world, position) // servers do that on their own
             BlockDestroyedHandler.handleDestroy(session, position, state)
         }
     }

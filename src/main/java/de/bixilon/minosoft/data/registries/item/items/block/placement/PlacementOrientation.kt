@@ -53,6 +53,10 @@ object PlacementOrientation {
 
 
     fun orient(block: Block, context: PlacementContext): BlockState {
+        return BlockConnections.connect(turn(block, context), context.position) { context[it] }
+    }
+
+    private fun turn(block: Block, context: PlacementContext): BlockState {
         val placed = getWallBlock(block, context) ?: block
         val default = placed.states.default
         if (default.properties.isEmpty()) return default
