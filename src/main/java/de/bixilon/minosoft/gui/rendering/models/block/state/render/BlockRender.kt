@@ -43,6 +43,7 @@ interface BlockRender : ItemRender {
         val consumer = BlockGUIConsumer(gui, offset, consumer, options, getDisplay(DisplayPositions.GUI) ?: ModelDisplay.DEFAULT, size)
 
         render(Vec3f.EMPTY, consumer, stack, tints)
+        consumer.finish()
     }
 
     fun getProperties(direction: Directions): SideProperties? = null

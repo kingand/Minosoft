@@ -14,13 +14,36 @@
 package de.bixilon.minosoft.data.registries.blocks.types.pixlyzer.entity
 
 import de.bixilon.minosoft.data.entities.block.BedBlockEntity
+import de.bixilon.minosoft.data.entities.block.BlockEntity
 import de.bixilon.minosoft.data.registries.blocks.factory.PixLyzerBlockFactory
 import de.bixilon.minosoft.data.registries.blocks.handler.entity.landing.BouncingHandler
+import de.bixilon.minosoft.data.registries.blocks.properties.BedParts
+import de.bixilon.minosoft.data.registries.blocks.properties.BlockProperties
+import de.bixilon.minosoft.data.registries.blocks.state.BlockState
+import de.bixilon.minosoft.data.registries.blocks.types.properties.size.MultiSizeBlock
 import de.bixilon.minosoft.data.registries.identified.ResourceLocation
 import de.bixilon.minosoft.data.registries.registries.Registries
+import de.bixilon.minosoft.data.world.positions.BlockPosition
+import de.bixilon.minosoft.protocol.network.session.play.PlaySession
 
-open class BedBlock(identifier: ResourceLocation, registries: Registries, data: Map<String, Any>) : PixLyzerBlockWithEntity<BedBlockEntity>(identifier, registries, data), BouncingHandler {
+open class BedBlock(identifier: ResourceLocation, registries: Registries, data: Map<String, Any>) : PixLyzerBlockWithEntity<BedBlockEntity>(identifier, registries, data), BouncingHandler, MultiSizeBlock {
     override val bounceStrength: Double get() = 0.66f.toDouble()
+
+    private fun getOther(position: BlockPosition, state: BlockState): BlockPosition {
+        val facing = state[BlockProperties.FACING]
+        return position + if (state[BlockProperties.BED_PART] == BedParts.HEAD) facing.inverted else facing
+    }
+
+    override fun onPlace(session: PlaySession, position: BlockPosition, state: BlockState, entity: BlockEntity?) {
+        val other = if (state[BlockProperties.BED_PART] == BedParts.HEAD) BedParts.FOOT else BedParts.HEAD
+        session.world[getOther(position, state)] = state.withProperties(BlockProperties.BED_PART to other)
+    }
+
+    override fun onBreak(session: PlaySession, position: BlockPosition, state: BlockState, entity: BlockEntity?) {
+        val other = getOther(position, state)
+        if (session.world[other]?.block !== this) return
+        session.world[other] = null
+    }
 
     companion object : PixLyzerBlockFactory<BedBlock> {
 

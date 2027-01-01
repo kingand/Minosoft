@@ -38,7 +38,7 @@ interface DoubleSizeBlock : MultiSizeBlock {
         val top = isTop(state, session)
 
         val offset = if (top) Directions.DOWN else Directions.UP
-        val otherState = if (top) getTop(state, session) else getBottom(state, session)
+        val otherState = if (top) getBottom(state, session) else getTop(state, session)
 
         session.world[position + offset] = otherState
     }

@@ -79,7 +79,7 @@ abstract class DoublePlant(identifier: ResourceLocation, settings: BlockSettings
     }
 
     override fun getBottom(state: BlockState, session: PlaySession): BlockState {
-        if (session.version.flattened) return super.getTop(state, session)
+        if (session.version.flattened) return super.getBottom(state, session)
         Broken("Not enough information to get bottom!")
     }
 

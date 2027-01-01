@@ -43,23 +43,13 @@ class GuiMeshBuilder(
     override fun addIndexQuad(front: Boolean, reverse: Boolean) = Broken("Who dares?")
 
     fun fixIndex() {
-        val vertices = data.size / struct.floats
+        val quads = data.size / struct.floats / PrimitiveTypes.QUAD.vertices
 
         val multiplier = (if (remap) (2 * PrimitiveTypes.TRIANGLE.vertices) else PrimitiveTypes.QUAD.vertices)
-        this.index.ensureSize(vertices * multiplier)
+        this.index.clear()
+        this.index.ensureSize(quads * multiplier)
 
-        var start = index.size / multiplier
-        val native = index.toUnsafeNativeBuffer()
-        if (native == null) {
-            if (start > vertices) {
-                index.clear() // TODO: Optimize (just fake size down)
-                start = 0
-            }
-        } else {
-            native.limit(vertices * multiplier)
-        }
-
-        for (offset in start until vertices) {
+        for (offset in 0 until quads) {
             if (remap) {
                 IndexUtil.addTriangleQuad(index, offset * PrimitiveTypes.QUAD.vertices, true, false)
             } else {

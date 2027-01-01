@@ -13,11 +13,10 @@
 
 package de.bixilon.minosoft.gui.rendering.models.block.state.render
 
+import de.bixilon.kmath.mat.mat4.f.MMat4f
 import de.bixilon.kmath.vec.vec2.f.Vec2f
 import de.bixilon.kmath.vec.vec3.f.Vec3f
 import de.bixilon.minosoft.data.text.formatting.color.RGBColor
-import de.bixilon.minosoft.gui.rendering.camera.CameraDefinition
-import de.bixilon.minosoft.gui.rendering.camera.CameraUtil
 import de.bixilon.minosoft.gui.rendering.chunk.mesh.BlockVertexConsumer
 import de.bixilon.minosoft.gui.rendering.gui.GUIRenderer
 import de.bixilon.minosoft.gui.rendering.gui.mesh.GUIVertexOptions
@@ -28,6 +27,10 @@ import de.bixilon.minosoft.gui.rendering.system.base.buffer.vertex.PrimitiveType
 import de.bixilon.minosoft.gui.rendering.system.base.texture.shader.ShaderTexture
 import de.bixilon.minosoft.gui.rendering.util.mesh.uv.array.PackedUVArray
 
+/**
+ * Draws a model like the original game: seen from the front and rotated, moved and scaled like the model wants to be displayed.
+ * The GUI has no depth, so hidden faces are skipped and the others are drawn from back to front as soon as the model is complete ([finish]).
+ */
 class BlockGUIConsumer(
     val gui: GUIRenderer,
     val offset: Vec2f,
@@ -36,32 +39,52 @@ class BlockGUIConsumer(
     val display: ModelDisplay,
     val size: Vec2f,
 ) : BlockVertexConsumer {
-    private val matrix = VIEW_MATRIX * display.matrix
-    private val positions = FloatArray(PrimitiveTypes.QUAD.vertices * Vec2f.LENGTH)
-
-    private fun transform(index: Int, positions: FaceVertexData) {
-        val offset = index * Vec3f.LENGTH
-        val xyz = Vec3f(positions[offset + 0], positions[offset + 1], positions[offset + 2])
-
-        val out = matrix * xyz
-
-        val x = ((out.x + 0.8f) * size.x) + this.offset.x + 1.0f
-        val y = ((-out.y + 0.18f) * size.y) + this.offset.y
-        // values fresh from my ass
-
-        this.positions[index * Vec2f.LENGTH + 0] = x
-        this.positions[index * Vec2f.LENGTH + 1] = y
-    }
+    private val matrix = MMat4f().apply {
+        translateAssign(display.translation)
+        rotateXAssign(display.rotation.x)
+        rotateYAssign(display.rotation.y)
+        rotateZAssign(display.rotation.z)
+        scaleAssign(display.scale)
+        translateAssign(ModelDisplay.N_CENTER)
+    }.unsafe
+    private val quads: MutableList<Quad> = ArrayList()
 
     override fun addQuad(offset: Vec3f, positions: FaceVertexData, uv: PackedUVArray, texture: ShaderTexture, light: Int, tint: RGBColor, ao: IntArray) {
-        transform(0, positions)
-        transform(1, positions)
-        transform(2, positions)
-        transform(3, positions)
-        consumer.addQuad(this.positions, uv, texture, tint.rgba(), this.options)
+        val output = FloatArray(PrimitiveTypes.QUAD.vertices * Vec2f.LENGTH)
+        var depth = 0.0f
+
+        for (index in 0 until PrimitiveTypes.QUAD.vertices) {
+            val input = index * Vec3f.LENGTH
+            val position = matrix * Vec3f(offset.x + positions[input + 0], offset.y + positions[input + 1], offset.z + positions[input + 2])
+
+            output[index * Vec2f.LENGTH + 0] = this.offset.x + (0.5f + position.x) * size.x
+            output[index * Vec2f.LENGTH + 1] = this.offset.y + (0.5f - position.y) * size.y
+            depth += position.z
+        }
+        if (!output.isFront()) return
+
+        quads += Quad(output, uv, texture, tint, depth)
     }
 
-    companion object {
-        val VIEW_MATRIX = CameraUtil.lookAt(Vec3f(0.0f, 2.5f, -1.0f), Vec3f(0.0f, 0.0f, 1.0f), CameraDefinition.CAMERA_UP_VEC3)
+    fun finish() {
+        quads.sortBy { it.depth }
+        for (quad in quads) {
+            consumer.addQuad(quad.positions, quad.uv, quad.texture, quad.tint.rgba(), options)
+        }
+        quads.clear()
     }
+
+    private fun FloatArray.isFront(): Boolean {
+        val first = (this[4] - this[0]) * (this[7] - this[3])
+        val second = (this[5] - this[1]) * (this[6] - this[2])
+        return first > second
+    }
+
+    private class Quad(
+        val positions: FloatArray,
+        val uv: PackedUVArray,
+        val texture: ShaderTexture,
+        val tint: RGBColor,
+        val depth: Float,
+    )
 }

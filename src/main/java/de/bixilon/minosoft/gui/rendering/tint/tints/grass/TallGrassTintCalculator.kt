@@ -15,6 +15,7 @@ package de.bixilon.minosoft.gui.rendering.tint.tints.grass
 
 import de.bixilon.kutil.enums.inline.enums.IntInlineEnumSet
 import de.bixilon.kutil.enums.inline.enums.IntInlineEnumSet.Companion.plus
+import de.bixilon.minosoft.data.container.stack.ItemStack
 import de.bixilon.minosoft.data.registries.biomes.Biome
 import de.bixilon.minosoft.data.registries.blocks.state.BlockState
 import de.bixilon.minosoft.data.text.formatting.color.RGBColor
@@ -30,5 +31,6 @@ class TallGrassTintCalculator(val grassTintCalculator: GrassTintCalculator) : Ti
     }
 
     override fun getBlockTint(state: BlockState, biome: Biome?, position: BlockPosition, tintIndex: Int) = getColor(state, biome)
+    override fun getItemTint(stack: ItemStack, tintIndex: Int) = grassTintCalculator.getItemTint(stack, tintIndex)
     override fun getParticleTint(state: BlockState, biome: Biome?, position: BlockPosition) = getColor(state, biome)
 }
