@@ -50,7 +50,13 @@ Press `E` to open it. Click a block to put it into the hotbar and select it, the
 
 Scroll with the mouse wheel, the arrow keys, page up/down or the bar on the right. To search, click the field at the top and type a part of the name, such as `red wool`. Your inventory is below the blocks. To throw an item away, pick it up and drop it on the blocks.
 
-The menu only exists in creative mode in local worlds. Blocks that this client can not draw or only places partly (e.g. banners, heads and shulker boxes) are not listed. Blocks are always placed in their default direction.
+The menu only exists in creative mode in local worlds. Blocks that this client can not draw or only places partly (e.g. banners, heads and shulker boxes) are not listed.
+
+#### Turning blocks
+
+Blocks turn when they are placed, like in the original game. Most of them face you (e.g. furnaces and chests). Stairs, doors and beds point in the direction you look. Logs, torches, ladders and buttons follow the side you click. Click the upper half of a side, or the bottom of a block, to place slabs, stairs and trapdoors in the upper half.
+
+Two doors next to each other form a double door. Beds and doors are not placed if there is no space for their second half. Fences, glass panes and walls do not connect to their neighbors, stairs do not form corners and chests do not join.
 
 ### Server
 

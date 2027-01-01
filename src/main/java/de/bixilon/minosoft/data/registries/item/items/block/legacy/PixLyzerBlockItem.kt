@@ -24,6 +24,8 @@ import de.bixilon.minosoft.data.registries.identified.ResourceLocation
 import de.bixilon.minosoft.data.registries.item.factory.PixLyzerItemFactory
 import de.bixilon.minosoft.data.registries.item.items.block.PlaceableItem
 import de.bixilon.minosoft.data.registries.item.items.pixlyzer.PixLyzerItem
+import de.bixilon.minosoft.data.registries.item.items.block.placement.PlacementContext
+import de.bixilon.minosoft.data.registries.item.items.block.placement.PlacementOrientation
 import de.bixilon.minosoft.data.registries.registries.Registries
 import de.bixilon.minosoft.data.registries.registries.registry.RegistryItem
 import de.bixilon.minosoft.gui.rendering.models.item.ItemRender
@@ -47,7 +49,7 @@ open class PixLyzerBlockItem(
     }
 
     override fun getPlacementState(session: PlaySession, target: BlockTarget, stack: ItemStack): BlockState {
-        return block.states.default
+        return PlacementOrientation.orient(block, PlacementContext(session, target, session.player.physics.rotation))
     }
 
     companion object : PixLyzerItemFactory<PixLyzerBlockItem>, MultiClassFactory<PixLyzerBlockItem> {

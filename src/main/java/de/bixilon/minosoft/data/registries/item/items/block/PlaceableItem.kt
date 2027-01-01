@@ -24,7 +24,9 @@ import de.bixilon.minosoft.data.registries.blocks.shapes.collision.context.Entit
 import de.bixilon.minosoft.data.registries.blocks.state.BlockState
 import de.bixilon.minosoft.data.registries.blocks.types.properties.ReplaceableBlock
 import de.bixilon.minosoft.data.registries.blocks.types.properties.shape.collision.CollidableBlock
+import de.bixilon.minosoft.data.registries.blocks.types.properties.size.MultiSizeBlock
 import de.bixilon.minosoft.data.registries.item.handler.ItemInteractBlockHandler
+import de.bixilon.minosoft.data.registries.item.items.block.placement.PlacementContext
 import de.bixilon.minosoft.input.interaction.InteractionResults
 import de.bixilon.minosoft.protocol.network.session.play.PlaySession
 
@@ -70,6 +72,12 @@ interface PlaceableItem : ItemInteractBlockHandler {
             val context = EntityCollisionContext.of(player)
             val shape = context?.let { state.block.getCollisionShape(session, it, placePosition, state)?.plus(placePosition) } // TODO: block entity
             if (shape != null && session.world.entities.isEntityIn(shape, true)) {
+                return InteractionResults.INVALID
+            }
+        }
+        if (state.block is MultiSizeBlock) {
+            val other = state.block.getOther(session, placePosition, state)
+            if (!world.isPositionChangeable(other) || !PlacementContext.isReplaceable(session, other, world[other])) {
                 return InteractionResults.INVALID
             }
         }

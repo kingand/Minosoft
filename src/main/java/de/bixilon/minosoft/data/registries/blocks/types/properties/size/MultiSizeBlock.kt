@@ -15,8 +15,17 @@ package de.bixilon.minosoft.data.registries.blocks.types.properties.size
 
 import de.bixilon.minosoft.data.registries.blocks.handler.entity.BlockBreakHandler
 import de.bixilon.minosoft.data.registries.blocks.handler.entity.BlockPlaceHandler
+import de.bixilon.minosoft.data.registries.blocks.state.BlockState
+import de.bixilon.minosoft.data.world.positions.BlockPosition
+import de.bixilon.minosoft.protocol.network.session.play.PlaySession
 
 /**
  * Something that just exist in multiple blocks (e.g. doors or beds)
  */
-interface MultiSizeBlock : BlockBreakHandler, BlockPlaceHandler
+interface MultiSizeBlock : BlockBreakHandler, BlockPlaceHandler {
+
+    /**
+     * @return position of the other part
+     */
+    fun getOther(session: PlaySession, position: BlockPosition, state: BlockState): BlockPosition
+}

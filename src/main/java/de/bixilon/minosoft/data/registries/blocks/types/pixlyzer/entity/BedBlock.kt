@@ -29,18 +29,18 @@ import de.bixilon.minosoft.protocol.network.session.play.PlaySession
 open class BedBlock(identifier: ResourceLocation, registries: Registries, data: Map<String, Any>) : PixLyzerBlockWithEntity<BedBlockEntity>(identifier, registries, data), BouncingHandler, MultiSizeBlock {
     override val bounceStrength: Double get() = 0.66f.toDouble()
 
-    private fun getOther(position: BlockPosition, state: BlockState): BlockPosition {
+    override fun getOther(session: PlaySession, position: BlockPosition, state: BlockState): BlockPosition {
         val facing = state[BlockProperties.FACING]
         return position + if (state[BlockProperties.BED_PART] == BedParts.HEAD) facing.inverted else facing
     }
 
     override fun onPlace(session: PlaySession, position: BlockPosition, state: BlockState, entity: BlockEntity?) {
         val other = if (state[BlockProperties.BED_PART] == BedParts.HEAD) BedParts.FOOT else BedParts.HEAD
-        session.world[getOther(position, state)] = state.withProperties(BlockProperties.BED_PART to other)
+        session.world[getOther(session, position, state)] = state.withProperties(BlockProperties.BED_PART to other)
     }
 
     override fun onBreak(session: PlaySession, position: BlockPosition, state: BlockState, entity: BlockEntity?) {
-        val other = getOther(position, state)
+        val other = getOther(session, position, state)
         if (session.world[other]?.block !== this) return
         session.world[other] = null
     }

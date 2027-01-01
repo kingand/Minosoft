@@ -21,6 +21,8 @@ import de.bixilon.minosoft.data.registries.blocks.types.Block
 import de.bixilon.minosoft.data.registries.identified.Identified
 import de.bixilon.minosoft.data.registries.identified.ResourceLocation
 import de.bixilon.minosoft.data.registries.item.items.Item
+import de.bixilon.minosoft.data.registries.item.items.block.placement.PlacementContext
+import de.bixilon.minosoft.data.registries.item.items.block.placement.PlacementOrientation
 import de.bixilon.minosoft.data.registries.item.stack.StackableItem
 import de.bixilon.minosoft.data.registries.registries.registry.RegistryItem
 import de.bixilon.minosoft.gui.rendering.models.item.ItemRender
@@ -40,7 +42,7 @@ abstract class BlockItem<T : Block>(identifier: ResourceLocation) : Item(identif
         BLOCK_FIELD.inject<RegistryItem>(_block)
     }
 
-    override fun getPlacementState(session: PlaySession, target: BlockTarget, stack: ItemStack) = block.states.default
+    override fun getPlacementState(session: PlaySession, target: BlockTarget, stack: ItemStack) = PlacementOrientation.orient(block, PlacementContext(session, target, session.player.physics.rotation))
 
 
     private companion object {
