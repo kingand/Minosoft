@@ -28,6 +28,7 @@ import de.bixilon.minosoft.gui.rendering.sky.box.SkyboxRenderer
 import de.bixilon.minosoft.gui.rendering.sky.planet.MoonRenderer
 import de.bixilon.minosoft.gui.rendering.sky.planet.SunRenderer
 import de.bixilon.minosoft.gui.rendering.sky.planet.scatter.SunScatterRenderer
+import de.bixilon.minosoft.gui.rendering.sky.rainbow.RainbowRenderer
 import de.bixilon.minosoft.gui.rendering.system.base.DepthFunctions
 import de.bixilon.minosoft.gui.rendering.system.base.phases.PreDrawable
 import de.bixilon.minosoft.modding.event.listener.CallbackEventListener.Companion.listen
@@ -50,12 +51,14 @@ class SkyRenderer(
     val sun = SunRenderer(this)
     val sunScatter = SunScatterRenderer(this, sun)
     val moon = MoonRenderer(this)
+    val rainbow = RainbowRenderer(this)
 
     override fun init(latch: AbstractLatch) {
         box.register()
         sunScatter.register()
         sun.register()
         moon.register()
+        rainbow.register()
 
         for (renderer in renderer) {
             renderer.init()

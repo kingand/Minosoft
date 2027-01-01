@@ -28,19 +28,18 @@ interface DoubleSizeBlock : MultiSizeBlock {
     fun getTop(state: BlockState, session: PlaySession): BlockState = state.withProperties(HALF to Halves.UPPER)
     fun getBottom(state: BlockState, session: PlaySession): BlockState = state.withProperties(HALF to Halves.LOWER)
 
+    override fun getOther(session: PlaySession, position: BlockPosition, state: BlockState): BlockPosition {
+        return position + if (isTop(state, session)) Directions.DOWN else Directions.UP
+    }
+
     override fun onBreak(session: PlaySession, position: BlockPosition, state: BlockState, entity: BlockEntity?) {
-        val offset = if (isTop(state, session)) Directions.DOWN else Directions.UP
-        session.world[position + offset] = null
+        session.world[getOther(session, position, state)] = null
     }
 
     override fun onPlace(session: PlaySession, position: BlockPosition, state: BlockState, entity: BlockEntity?) {
+        val otherState = if (isTop(state, session)) getBottom(state, session) else getTop(state, session)
 
-        val top = isTop(state, session)
-
-        val offset = if (top) Directions.DOWN else Directions.UP
-        val otherState = if (top) getTop(state, session) else getBottom(state, session)
-
-        session.world[position + offset] = otherState
+        session.world[getOther(session, position, state)] = otherState
     }
 
     companion object {

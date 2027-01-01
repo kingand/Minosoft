@@ -13,7 +13,15 @@
 
 package de.bixilon.minosoft.local.generator
 
+import de.bixilon.kmath.vec.vec3.d.Vec3d
+
 interface ChunkGenerator {
+    /** Where new players start */
+    val spawn: Vec3d get() = DEFAULT_SPAWN
 
     fun generate(builder: ChunkBuilder)
+
+    private companion object {
+        val DEFAULT_SPAWN = Vec3d(0.5, 20.0, 0.5)
+    }
 }

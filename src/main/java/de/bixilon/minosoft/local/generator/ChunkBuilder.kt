@@ -38,6 +38,11 @@ class ChunkBuilder(
         blocks[height - minSection] = data
     }
 
+    operator fun get(x: Int, y: Int, z: Int): BlockState? {
+        val blocks = blocks.getOrNull(y.sectionHeight - minSection) ?: return null
+        return blocks[InSectionPosition(x, y.inSectionHeight, z).index]
+    }
+
     operator fun set(x: Int, y: Int, z: Int, state: BlockState?) {
         val sectionIndex = y.sectionHeight - minSection
 

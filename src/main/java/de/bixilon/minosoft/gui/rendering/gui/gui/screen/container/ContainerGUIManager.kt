@@ -17,19 +17,30 @@ import de.bixilon.kutil.observer.DataObserver.Companion.observe
 import de.bixilon.minosoft.config.key.KeyActions
 import de.bixilon.minosoft.config.key.KeyBinding
 import de.bixilon.minosoft.config.key.KeyCodes
+import de.bixilon.minosoft.data.abilities.Gamemodes
 import de.bixilon.minosoft.data.container.Container
 import de.bixilon.minosoft.data.registries.identified.Namespaces.minosoft
 import de.bixilon.minosoft.gui.rendering.gui.GUIRenderer
 import de.bixilon.minosoft.gui.rendering.gui.gui.LayoutedGUIElement
 import de.bixilon.minosoft.gui.rendering.gui.gui.screen.container.inventory.InventoryScreen
 import de.bixilon.minosoft.gui.rendering.gui.gui.screen.container.inventory.LocalInventoryScreen
+import de.bixilon.minosoft.gui.rendering.gui.gui.screen.container.inventory.blocks.BlockMenuScreen
+import de.bixilon.minosoft.local.LocalConnection
+import de.bixilon.minosoft.protocol.network.session.play.PlaySession
 
 object ContainerGUIManager {
 
     private fun registerLocalContainerEvent(guiRenderer: GUIRenderer) {
         guiRenderer.context.input.bindings.register(minosoft("local_inventory"), KeyBinding(
             KeyActions.PRESS to setOf(KeyCodes.KEY_E),
-        )) { guiRenderer.gui.open(LocalInventoryScreen) }
+        )) { guiRenderer.gui.open(if (hasBlockMenu(guiRenderer.session)) BlockMenuScreen else LocalInventoryScreen) }
+    }
+
+    /**
+     * Servers have their own rules about which items are allowed, so only local worlds get it
+     */
+    private fun hasBlockMenu(session: PlaySession): Boolean {
+        return session.connection is LocalConnection && session.player.gamemode == Gamemodes.CREATIVE
     }
 
     fun setContainer(renderer: GUIRenderer, container: Container? = renderer.session.player.items.opened) {

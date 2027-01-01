@@ -13,8 +13,8 @@
 
 package de.bixilon.minosoft.local
 
-import de.bixilon.kmath.vec.vec3.d.Vec3d
-import de.bixilon.kutil.concurrent.pool.DefaultThreadPool
+import de.bixilon.kutil.concurrent.schedule.RepeatedTask
+import de.bixilon.kutil.concurrent.schedule.TaskScheduler
 import de.bixilon.kutil.observer.DataObserver.Companion.observed
 import de.bixilon.minosoft.data.abilities.Gamemodes
 import de.bixilon.minosoft.data.chat.message.SimpleChatMessage
@@ -41,9 +41,12 @@ import de.bixilon.minosoft.protocol.packets.c2s.play.entity.move.PositionRotatio
 import de.bixilon.minosoft.util.logging.Log
 import de.bixilon.minosoft.util.logging.LogLevels
 import de.bixilon.minosoft.util.logging.LogMessageType
+import kotlin.random.Random
+import kotlin.time.Duration.Companion.seconds
 
 class LocalConnection(
-    val generator: (PlaySession) -> ChunkGenerator,
+    val generator: (PlaySession, seed: Long) -> ChunkGenerator,
+    val seed: Long = Random.nextLong(),
     val storage: (PlaySession) -> WorldStorage,
 ) : ServerConnection {
     override val identifier = "<local>"
@@ -51,6 +54,8 @@ class LocalConnection(
     private var detached = false
     private lateinit var session: PlaySession
     lateinit var chunks: LocalChunkManager
+    private var loaded = false
+    private val autosave = RepeatedTask(AUTOSAVE_INTERVAL) { save() }
 
     fun sendMessage(message: Any, type: ResourceLocation = DefaultMessageTypes.CHAT) {
         val type = session.registries.messageType[type]!!
@@ -63,7 +68,8 @@ class LocalConnection(
         Log.log(LogMessageType.NETWORK, LogLevels.INFO) { "Establishing local connection" }
         active = true
         this.session = session
-        this.chunks = LocalChunkManager(session, storage.invoke(session), generator.invoke(session))
+        val storage = storage.invoke(session)
+        this.chunks = LocalChunkManager(session, storage, generator.invoke(session, storage.loadSeed(seed)))
 
 
         session.util.resetWorld()
@@ -91,10 +97,13 @@ class LocalConnection(
 
         Log.log(LogMessageType.NETWORK, LogLevels.INFO) { "Loading local world" }
         chunks.storage.load(session.world)
-        DefaultThreadPool += { chunks.update() }
+        if (!chunks.storage.loadPlayer(session.player)) {
+            session.player.physics.forceTeleport(chunks.generator.spawn)
+        }
+        chunks.update()
+        loaded = true
+        TaskScheduler += autosave
         Log.log(LogMessageType.NETWORK, LogLevels.INFO) { "Loaded local world!" }
-
-        session.player.physics.forceTeleport(Vec3d(0.5, 20.0, 0.5)) // TODO: teleport on ground (after world is loaded)
 
 
         session.events.listen<ChatMessageSendEvent> { sendMessage(BaseComponent(session.player.name, "> ", it.message.replace('&', '§'))) }
@@ -104,7 +113,17 @@ class LocalConnection(
         sendMessage("§e${session.player.name} §ejoined the game!")
     }
 
+    private fun save() = chunks.storage.save(session.player)
+
+    /**
+     * Closing the game disconnects from multiple threads. All of them wait until the world is saved, otherwise the process might exit too early.
+     */
+    @Synchronized
     override fun disconnect() {
+        if (!active) return
+        TaskScheduler -= autosave
+        chunks.stop()
+        if (loaded) save()
         active = false
     }
 
@@ -119,5 +138,9 @@ class LocalConnection(
             is PositionRotationC2SP -> chunks.update()
             is PositionC2SP -> chunks.update()
         }
+    }
+
+    private companion object {
+        val AUTOSAVE_INTERVAL = 30.seconds
     }
 }

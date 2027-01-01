@@ -20,6 +20,7 @@ object ItemRenderUtil {
 
     @Deprecated("please let this be the last fucking hack in this game") // TODO
     fun Item.getModel(session: PlaySession): ItemRender? {
+        model?.let { if (it is FlatItemRender) return it }
         val block = session.registries.block[identifier]
         return block?.model ?: block?.states?.default?.model ?: model
     }

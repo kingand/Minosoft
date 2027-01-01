@@ -112,7 +112,7 @@ open class GenericContainerScreen(
     }
 
     companion object : ContainerGUIFactory<GenericContainerScreen, GenericContainer> {
-        private val ATLAS = minecraft("container/generic")
+        val ATLAS = minecraft("container/generic")
         override val clazz: KClass<GenericContainer> = GenericContainer::class
 
         override fun register(gui: GUIRenderer) {

@@ -13,62 +13,99 @@
 
 package de.bixilon.minosoft.local
 
+import de.bixilon.kutil.concurrent.pool.DefaultThreadPool
 import de.bixilon.minosoft.data.world.chunk.ChunkUtil.isInViewDistance
+import de.bixilon.minosoft.data.world.chunk.chunk.Chunk
 import de.bixilon.minosoft.data.world.positions.ChunkPosition
 import de.bixilon.minosoft.local.generator.ChunkBuilder
 import de.bixilon.minosoft.local.generator.ChunkGenerator
 import de.bixilon.minosoft.local.storage.WorldStorage
 import de.bixilon.minosoft.protocol.network.session.play.PlaySession
+import java.util.concurrent.atomic.AtomicBoolean
 
 class LocalChunkManager(
     val session: PlaySession,
     val storage: WorldStorage,
     val generator: ChunkGenerator,
 ) {
-    private var previous = ChunkPosition(-1, -1)
+    private var previous: ChunkPosition? = null
 
+    @Volatile
+    private var stopped = false
+    private val updating = AtomicBoolean()
+
+    private val position get() = session.player.physics.positionInfo.chunkPosition
+
+    /**
+     * Loads the chunks around the player in the background
+     */
     fun update() {
-        val position = session.player.physics.positionInfo.chunkPosition
-        if (position == previous) return
-        previous = position
-        forceUpdate(position)
+        if (stopped || position == previous || !updating.compareAndSet(false, true)) return
+        DefaultThreadPool += {
+            try {
+                while (!stopped && position != previous) {
+                    val position = position
+                    previous = position
+                    forceUpdate(position) { this.position != position } // moved on, other chunks are more important now
+                }
+            } finally {
+                updating.set(false)
+            }
+            update() // moved in between
+        }
     }
 
-    fun forceUpdate(position: ChunkPosition = session.player.physics.positionInfo.chunkPosition) {
+    fun stop() {
+        stopped = true
+    }
+
+    fun forceUpdate(position: ChunkPosition = this.position, cancel: () -> Boolean = { false }) {
         val distance = session.profiles.block.viewDistance
 
         // TODO: This is rather slow and only catches the player, but works
         unloadAll(position, distance)
-        load(position, distance)
+        load(position, distance, cancel)
     }
 
 
     private fun unloadAll(center: ChunkPosition, distance: Int) {
         session.world.lock.lock()
-        val unload: MutableSet<ChunkPosition> = mutableSetOf()
-        for ((position, _) in session.world.chunks.chunks.unsafe) {
+        val unload: MutableSet<Chunk> = mutableSetOf()
+        for ((position, chunk) in session.world.chunks.chunks.unsafe) {
             if (position.isInViewDistance(distance, center)) continue
-            unload += position
+            unload += chunk
         }
         session.world.lock.unlock()
-        for (position in unload) {
-            session.world.chunks.unload(position)
+        for (chunk in unload) {
+            if (!storage.unloadChunk(chunk)) continue
+            session.world.chunks.unload(chunk.position)
         }
     }
 
-    private fun load(center: ChunkPosition, distance: Int) {
+    private fun load(center: ChunkPosition, distance: Int, cancel: () -> Boolean) {
+        val missing: MutableList<ChunkPosition> = mutableListOf()
         for (x in center.x - distance..center.x + distance) {
             for (z in center.z - distance..center.z + distance) {
                 val position = ChunkPosition(x, z)
-                val chunk = session.world.chunks[position]
-                if (chunk != null) continue
-
-                val builder = ChunkBuilder(session.world, position)
-
-                generator.generate(builder)
-
-                session.world.chunks.update(position, builder.toData(), false)
+                if (session.world.chunks[position] != null) continue
+                missing += position
             }
         }
+        missing.sortBy { (it.x - center.x) * (it.x - center.x) + (it.z - center.z) * (it.z - center.z) }
+
+        for (position in missing) {
+            if (stopped || cancel.invoke()) return
+            load(position)
+        }
+    }
+
+    private fun load(position: ChunkPosition) {
+        val builder = ChunkBuilder(session.world, position)
+        generator.generate(builder)
+
+        val data = builder.toData()
+        storage.loadChunk(position)?.let { data.blocks = it.blocks; data.entities = it.entities }
+
+        session.world.chunks.update(position, data, false)
     }
 }

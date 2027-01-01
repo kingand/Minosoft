@@ -1,0 +1,87 @@
+{
+  "unicorn": {
+    "name": "§dSparkle the Unicorn",
+    "lines": {
+      "hello": ["Hi there! I followed a rainbow and found you!", "Clip clop, clip clop! Guess who?", "Neigh! That means hello!", "I was hoping I would see you today!", "Wow, what a pretty place!"],
+      "greet": ["Yay! You came to say hi!", "You are so kind. Have some hearts!", "Look, I can stand on two legs!", "Best friends? Best friends!", "My horn tingles when I meet somebody nice!"],
+      "bye": ["Bye bye! See you at the next rainbow!", "I have to go and paint more rainbows!", "That was fun! Come play again soon!", "Follow the sparkles if you miss me!"],
+      "jump": ["Boing! I can jump too!", "Up, up, up! Let's touch the clouds!", "Wheee! Do it again!", "You jump like a real unicorn!", "Hop hop hooray!"],
+      "sneak": ["Shhh, are we playing hide and seek?", "I can still see you, silly!", "Tippy toes, tippy toes...", "Are you tying your shoes down there?"],
+      "sprint": ["Ooh, a race! Ready, set, gallop!", "You are as fast as the wind!", "Run, run! My mane loves the wind!", "Zoom! Wait for me!"],
+      "fly": ["You can fly? Are you magic too?", "Say hi to the clouds for me!", "Wow! Look at you up there!", "I wish I had wings like that!"],
+      "build": ["Ooh, {block}! Are you building a castle?", "{block}! That would look great in pink!", "You are such a good builder!", "Is that a stable? For me?", "One more block and it is perfect!"],
+      "dig": ["Did you find a treasure under there?", "Bye bye, {block}!", "Dig, dig, dig! Any crystals yet?", "I dig with my hooves. It is very messy!"],
+      "night": ["Look, the stars are out! Make a wish!", "My mane glows in the dark. Cool, right?", "Even unicorns yawn. Yaaawn!", "The moon looks like a big cookie!"],
+      "rain": ["Rain! You know what comes after rain...", "Splish splash! Puddle time!", "Every raindrop is a tiny rainbow!", "My hair is getting all frizzy!"],
+      "idle": ["Do you like red or purple more? I like all of them!", "I had clouds for breakfast. Yummy!", "Can you do a big jump for me?", "Come closer, I don't bite!", "Did you know that my tail has seven colors?"]
+    }
+  },
+  "pigs": {
+    "name": "§dMama Piggy",
+    "lines": {
+      "hello": ["Oink oink! Come along, little ones!", "Look, piglets! A new friend!", "One, two, three, four. All piggies here!", "Oink! We are out for a walk!", "Snuffle, snuffle... I smell a friend!"],
+      "greet": ["Watch this! My piglets can fly!", "Up you go, little ones! Wheee!", "Who said that pigs can't fly?", "Oink! They only fly for friends!", "Flap, flap, flap! Good job, piglets!"],
+      "bye": ["Say bye bye, piglets! Oink oink!", "Time for a mud bath! Bye!", "Come on, little ones. Dinner time!", "Oink! That means see you soon!"],
+      "jump": ["Hop! Look, the piglets do it too!", "Boing boing, little piggies!", "Everybody jump! Oink!", "Careful, my tummy is wobbling!", "Higher! Higher! Oink!"],
+      "sneak": ["Are you looking for mushrooms?", "Shhh, everybody be quiet as a mouse. Oink! Oops.", "You are as small as a piglet now!", "Is there a snack on the ground?"],
+      "sprint": ["Wait for us! We have short legs!", "Are you running to the mud puddle?", "Run, piglets, run! Oink oink oink!", "Phew! Pigs like naps more than races!"],
+      "fly": ["Hey, flying is a piggy thing!", "Look, piglets! No wings at all!", "Can you see a mud puddle from up there?", "Oink! Come back for a snack!"],
+      "build": ["Ooh, {block}! Is it a house for piggies?", "Is that {block}? Can you make it muddy?", "The wolf can't blow that down!", "Oink! Please make a door for us!", "What a cozy little house!"],
+      "dig": ["Digging! That's what noses are for!", "Is there a carrot under that {block}?", "Dig a bit more and we have a mud pool!", "Oink! Save some dirt for us!"],
+      "night": ["It's way past piglet bedtime!", "The moon is out. Snuggle up, little ones!", "Oink... zzz... oink... zzz...", "Can you sing a song for my piglets?"],
+      "rain": ["Rain makes mud! Best day ever!", "Splash! Squish! Squash! Oink!", "Everybody into the puddles!", "Don't worry, pigs love to get wet!"],
+      "idle": ["Do you have an apple? Just asking!", "Come closer and see what my piglets can do!", "That one is Wiggles. Or is it Giggles?", "Can you oink? Try it! Oink!", "Does my bow look nice today?"]
+    }
+  },
+  "dinosaur": {
+    "name": "§aRex the Dinosaur",
+    "lines": {
+      "hello": ["RAAAWR! That means hello in dinosaur!", "Stomp! Stomp! Stomp! Here I come!", "Rawr! Did somebody say dinosaur?", "I walked 66 million years to get here!", "Don't worry, I already had lunch!"],
+      "greet": ["You are not scared? You are BRAVE!", "Dino dance time! RAWR!", "High five! Oh no. My arms are too short.", "You are my favorite tiny human!", "Rawr! Let's dance, brave explorer!"],
+      "bye": ["Got to stomp! See you later!", "Bye! Watch out for my tail!", "I smell a volcano. Got to go!", "Rawr! That also means goodbye!"],
+      "jump": ["I jump too! Hold on! BOOM!", "Did you feel that? That was me!", "Earthquake! Hahaha!", "Big jump! Now with a ROAR!", "Dino hop! The ground is shaking!"],
+      "sneak": ["Are you playing hide and seek? Me too! Shhh!", "I can't see you if you don't move!", "Sneaky like a raptor! Nice!", "Hiding from a T-rex? Good luck!"],
+      "sprint": ["A chase! I love a good chase!", "Run! The T-rex is coming! Hahaha!", "You are as fast as a raptor!", "Slow down! My feet are huge!"],
+      "fly": ["Whoa! Are you a pterodactyl?", "Hey, come back down here!", "I tried flying once. BOOM!", "Can you see any volcanoes up there?"],
+      "build": ["{block}! Is it a dino cave?", "Make it BIG! T-rex big!", "Nice {block}! I promise not to step on it!", "Are you building a fort? AWESOME!", "Will I fit in there? Probably not!"],
+      "dig": ["Digging for fossils? Say hi to grandpa!", "Any dino bones under that {block}?", "CRUNCH! There goes the {block}!", "You are a real dino digger!"],
+      "night": ["I'm not afraid of the dark. Are you?", "T-rex eyes see everything at night!", "Do you hear that? It's my tummy!", "The stars looked the same back then!"],
+      "rain": ["Rain! My shower for this year!", "A storm! Let's roar louder than thunder!", "My tiny arms can't hold an umbrella!", "Big puddle? That's my footprint!"],
+      "idle": ["Come closer if you are brave! Rawr!", "I can't tie my shoes. Tiny arms!", "Try to roar! Louder! LOUDER!", "Guess how many teeth I have. Sixty!", "Can you jump? Let's shake the ground!"]
+    }
+  },
+  "dragon": {
+    "name": "§cEmber the Friendly Dragon",
+    "lines": {
+      "hello": ["Look up! It's me, your dragon friend!", "WHOOSH! Did you feel my wings?", "Hello, little friend down there!", "I'm Ember! Want to see rainbow fire?", "Nice land! It looks tiny from here!"],
+      "greet": ["You came to say hi! Dragon hugs!", "I'm so happy to have a friend like you!", "My scales tickle when I'm happy!", "You are my best friend in the whole sky!", "Hearts for you! I made them myself!"],
+      "bye": ["Bye bye, friend! I'll visit again soon!", "Back to my cozy mountain! WHOOSH!", "Mom made cloud soup. See you later!", "Wave to me! Bye bye!"],
+      "jump": ["Good jump! Look, I can do a roll!", "Whoopsie doodle! Did you see my roll?", "Jump and flap your arms! Like this!", "Wheee! Let's do it again!"],
+      "sneak": ["Peekaboo! I can see you!", "Are we playing hide and seek? I'll count!", "You are good at hiding, little friend!", "Shhh... I'm very bad at sneaking!"],
+      "sprint": ["A race! Ground against sky! GO!", "Fast feet, little friend!", "Try to catch my shadow!", "I'll blow some wind to help you!"],
+      "fly": ["You fly too? Welcome to the dragon club!", "Finally, somebody to fly with!", "Watch your wings, little dragon!", "Let's do a loop! You first!"],
+      "build": ["{block}! Can I visit when it's done?", "Build a tall tower! I'll wave at the top!", "{block}! What a cozy place!", "Will there be a dragon bed too?"],
+      "dig": ["Are you digging for shiny things?", "Did you find something under that {block}?", "I have a shiny rock collection too!", "Dig, dig! You are a great helper!"],
+      "night": ["Need a night light? I can glow for you!", "I can fly to the moon. Almost!", "Count the stars with me! One, two...", "Good night kisses from a dragon! Mwah!"],
+      "rain": ["Come under my wing, it's dry here!", "Pitter patter on my scales! It tickles!", "It's sunny above the clouds. I checked!", "Wet wings! Brrr! Hihi!"],
+      "idle": ["My fire is rainbow colored. It only tickles!", "I'm a nice dragon. I like cookies!", "I once sneezed and out came a rainbow!", "Can you roar like a dragon?", "Jump, and I'll do a trick for you!"]
+    }
+  },
+  "cheetah": {
+    "name": "§6Dash the Cheetah",
+    "lines": {
+      "hello": ["Zoom! Hi! I got here super fast!", "Did you see me? I was so quick!", "Purr! I'm Dash! Want to race?", "I ran all the way here in ten seconds!", "Hi! I'm the fastest cat in the world!"],
+      "greet": ["Yay, a friend! Watch me zoom!", "You pet a cheetah! Purrrr!", "I'm so happy, I have to RUN!", "Zoomies time! Wheee!", "Count how many circles I can run!"],
+      "bye": ["Gotta dash! Bye!", "Three, two, one... ZOOM! Bye bye!", "I'm off to race the wind! See you!", "Time for a cat nap! Bye!"],
+      "jump": ["Pounce! I can jump too!", "Boing! Cats always land on their feet!", "Nice pounce! Are you a cat too?", "Higher! Reach for the sun!"],
+      "sneak": ["Sneaky paws! Just like a cat!", "Creep, creep, creep... pounce!", "I'm hiding too. Can you see my spots?", "Shhh! We are super sneaky cats!"],
+      "sprint": ["A race? YES! Ready, set, GO!", "Can you catch me? Zoom zoom!", "Wow, you are cheetah fast!", "Run run run! This is the best!"],
+      "fly": ["No fair! Cheetahs can't fly!", "Wow! You are faster than me up there!", "I'll race you from down here!", "Come back down and play with me!"],
+      "build": ["{block}! Is it a race track?", "Can you build a cat tree for me?", "Wow, {block}! You build super fast!", "I would love to nap on that!"],
+      "dig": ["Dig, dig, dig! Cats love digging!", "Wow, that {block} was gone in a flash!", "Is there a tunnel? I love tunnels!", "You have very strong paws!"],
+      "night": ["Cats can see in the dark. Meow!", "I count my spots to fall asleep!", "The moon looks like a ball of yarn!", "Let's race to the stars!"],
+      "rain": ["Eek! Cats don't like water!", "I'm so fast, I run between the drops!", "Shake, shake, shake! All dry again!", "Do my spots wash off? Phew, no!"],
+      "idle": ["Run with me! I love to race!", "I have so many spots. Can you count them?", "Come closer, I like cuddles!", "I can't sit still! Let's play!", "Purr, purr, purr. That means I like you!"]
+    }
+  }
+}

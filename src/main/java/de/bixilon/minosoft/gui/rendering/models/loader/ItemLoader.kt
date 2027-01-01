@@ -61,8 +61,10 @@ class ItemLoader(private val loader: ModelLoader) {
 
     fun load(latch: AbstractLatch?) {
         for (item in loader.context.session.registries.item) {
-            if (item is BlockItem<*> || item is PixLyzerBlockItem) continue // block models are loaded in a different step
-            if (item.model != null) continue // already has a model set
+            if (item is BlockItem<*> || item is PixLyzerBlockItem) {
+                // block models are loaded in a different step, but some blocks (e.g. saplings, doors) are flat as item
+                if (!version.flattened) continue
+            } else if (item.model != null) continue // already has a model set
             val model = loadItem(item) ?: continue
 
             val prototype = model.load(loader.context.textures)

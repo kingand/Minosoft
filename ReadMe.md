@@ -1,5 +1,14 @@
 # Minosoft
 
+> **This is an unofficial fork.** The original [Minosoft](https://gitlab.bixilon.de/bixilon/minosoft) ([GitHub](https://github.com/Bixilon/Minosoft)) was created by Moritz Zwerger (Bixilon) and its contributors, and all credit for the client goes to them.
+> This fork is not affiliated with or endorsed by them. Please report problems with this fork here and not to the original project.
+>
+> **What is different:** kingand added [wonders](/doc/Wonders.md) in December 2026. They are small surprises that appear while playing, such as rainbows, unicorns, flying piglets, dinosaurs and a friendly dragon. Local worlds now have a [landscape](/doc/Headless.md#landscape) with mountains, oceans, forests and caves. They are saved to disk and have a [block menu](/doc/Headless.md#block-menu) to choose what to build with. Everything else is the work of the original project.
+>
+> Like the original, this fork is licensed under the [GPLv3](/LICENSE.md). The rest of this document is the original readme, so "I" is Moritz Zwerger. Its download links and badges belong to the original project and do not contain the wonders.
+>
+> To try it, install Java 11+, clone this repository and run `./gradlew run --args="--local --no-eros"`. This opens a local world, no server is needed. The world and your position are saved regularly and when you close the game. [doc/Headless.md](/doc/Headless.md#saved-worlds) describes where they are stored and how to have more than one world. Press `E` to choose blocks to build with and `F7` to see a wonder immediately.
+
 [<img src="https://shields-io.bixilon.de/matrix/minosoft:matrix.org?style=for-the-badge">](https://matrix.to/#/#minosoft:matrix.org)
 <img src="https://shields-io.bixilon.de/gitlab/pipeline-status/bixilon/minosoft?branch=master&gitlab_url=https%3A%2F%2Fgitlab.bixilon.de&style=for-the-badge">
 <img src="https://shields-io.bixilon.de/badge/license-GPLv3-brightgreen?style=for-the-badge">
@@ -33,6 +42,7 @@ Don't expect too much from me. I am still happy to receive feedback and contribu
 - Modding
 - Independent, I will probably accept almost all patches
 - [Headless mode](/doc/Headless.md)
+- [Wonders](/doc/Wonders.md) (only in this fork)
 - Way more stuff
 
 (some ~~technical~~ explanation about the render system is [here](/doc/rendering/ReadMe.md)). You can find information about the architecture design [here](/doc/Architecture.md)
@@ -45,7 +55,7 @@ Don't expect too much from me. I am still happy to receive feedback and contribu
 - Disk space: 80 MiB + assets (~ 300 MiB per version)
 - GPU: OpenGL 3.3+. Every modern GPU works and is recommended.
 - Java 11+ (Java 8 is **not** supported).
-- ~~A minecraft server (local or online)~~ (there is a flat world single player for testing purposes)
+- ~~A minecraft server (local or online)~~ (there are local worlds with a landscape, but without mobs, villages, crafting and survival)
 
 ## Rendering
 
