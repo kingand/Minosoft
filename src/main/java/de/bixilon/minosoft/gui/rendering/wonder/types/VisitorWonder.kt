@@ -18,6 +18,8 @@ import de.bixilon.kutil.math.MathConstants.PIf
 import de.bixilon.minosoft.gui.rendering.wonder.Wonder
 import de.bixilon.minosoft.gui.rendering.wonder.WonderMath
 import de.bixilon.minosoft.gui.rendering.wonder.WonderMath.between
+import de.bixilon.minosoft.gui.rendering.wonder.WonderPlaces.canSee
+import de.bixilon.minosoft.gui.rendering.wonder.WonderPlaces.findPlace
 import de.bixilon.minosoft.gui.rendering.wonder.WonderStage
 import de.bixilon.minosoft.gui.rendering.wonder.dialogue.Dialogue
 import de.bixilon.minosoft.gui.rendering.wonder.dialogue.DialogueTopics
@@ -61,11 +63,8 @@ abstract class VisitorWonder(stage: WonderStage, speaker: String) : Wonder(stage
     private var steps = 0
 
     init {
-        val player = stage.player
-        val direction = stage.heading + stage.random.between(-0.7f, 0.7f)
-        val start = player + WonderMath.forward(direction) * SPAWN_DISTANCE
-        position = Vec3d(start.x, stage.getGround(start.x, start.z, player.y) ?: player.y, start.z)
-        heading = WonderMath.heading(position, player)
+        position = stage.findPlace(SPAWN_DISTANCE, 0.7f, VISIBLE_HEIGHT)
+        heading = WonderMath.heading(position, stage.player)
     }
 
     /** Height above the ground */
@@ -92,7 +91,10 @@ abstract class VisitorWonder(stage: WonderStage, speaker: String) : Wonder(stage
         val player = stage.player
         val distance = WonderMath.distance(position, player)
         // keep more distance if the player is flying, directly below nobody would see it
-        val stopDistance = maxOf(stopDistance, (player.y - position.y) * 1.8).coerceAtMost(SPAWN_DISTANCE)
+        val comfortDistance = maxOf(stopDistance, (player.y - position.y) * 1.8).coerceAtMost(SPAWN_DISTANCE)
+        val hidden = phase != Phases.LEAVE && distance <= comfortDistance + stopDistance && !stage.canSee(position, VISIBLE_HEIGHT)
+        // come closer if there is a hill in between
+        val stopDistance = if (hidden) greetDistance else comfortDistance
         when (phase) {
             Phases.APPROACH -> {
                 move(delta, WonderMath.heading(position, player), 1.0f)
@@ -101,7 +103,7 @@ abstract class VisitorWonder(stage: WonderStage, speaker: String) : Wonder(stage
 
             Phases.VISIT -> {
                 // follow if the player walks away, but don't push
-                val follow = if (distance > stopDistance + this.stopDistance) 0.6f else 0.0f
+                val follow = if (distance > stopDistance + (if (hidden) 0.0 else this.stopDistance)) 0.6f else 0.0f
                 val run = getRunHeading()
                 if (run != null) move(delta, run, 1.0f) else move(delta, WonderMath.heading(position, player), follow)
                 if (greeted < 0.0f && distance <= greetDistance && abs(player.y - position.y) < greetDistance) {
@@ -159,7 +161,7 @@ abstract class VisitorWonder(stage: WonderStage, speaker: String) : Wonder(stage
         val distance = maxSpeed * speed * delta
         val next = position + WonderMath.forward(heading) * distance
         val ground = stage.getGround(next.x, next.z, position.y) ?: position.y
-        position = Vec3d(next.x, WonderMath.approach(position.y, ground, 8.0, delta), next.z)
+        position = Vec3d(next.x, WonderMath.approach(position.y, ground, maxOf(8.0, abs(ground - position.y) * 6.0), delta), next.z)
 
         stride += (distance / stepLength * Math.PI).toFloat()
         val steps = (stride / Math.PI).toInt()
@@ -186,6 +188,9 @@ abstract class VisitorWonder(stage: WonderStage, speaker: String) : Wonder(stage
 
     companion object {
         const val SPAWN_DISTANCE = 30.0
+
+        /** Above the feet, the player has to see at least this much */
+        private const val VISIBLE_HEIGHT = 0.8
         const val APPROACH_TIME = 20.0f
         const val VISIT_TIME = 14.0f
         const val LEAVE_TIME = 5.0f

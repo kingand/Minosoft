@@ -24,6 +24,12 @@ interface WorldStorage {
     fun load(world: World)
 
     /**
+     * @param seed used if the world is new
+     * @return the seed this world was created with
+     */
+    fun loadSeed(seed: Long): Long = seed
+
+    /**
      * @return the stored blocks, or null if the chunk was never stored and should be generated
      */
     fun loadChunk(position: ChunkPosition): ChunkData? = null

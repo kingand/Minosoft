@@ -33,6 +33,7 @@ class TestWonderStage(seed: Long = 0L, override val superpowers: Boolean = true)
     override var rainbowHeading = 0.0f
 
     var ready = true
+    var ground: (x: Double, z: Double) -> Double = { _, _ -> GROUND }
     override var superhero = false
     var announcements = 0
 
@@ -42,7 +43,7 @@ class TestWonderStage(seed: Long = 0L, override val superpowers: Boolean = true)
     val said: MutableList<String> = mutableListOf()
 
     override fun isReady() = ready
-    override fun getGround(x: Double, z: Double, y: Double): Double? = GROUND
+    override fun getGround(x: Double, z: Double, y: Double): Double? = ground(x, z)
     override fun play(sound: ResourceLocation, position: Vec3d, volume: Float, pitch: Float) = Unit
 
     override fun announce(message: String) {

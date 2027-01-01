@@ -16,6 +16,7 @@ package de.bixilon.minosoft.gui.rendering.wonder.types
 import de.bixilon.kmath.vec.vec3.d.Vec3d
 import de.bixilon.minosoft.gui.rendering.wonder.Wonder
 import de.bixilon.minosoft.gui.rendering.wonder.WonderMath
+import de.bixilon.minosoft.gui.rendering.wonder.WonderPlaces.findPlace
 import de.bixilon.minosoft.gui.rendering.wonder.WonderMath.between
 import de.bixilon.minosoft.gui.rendering.wonder.WonderMath.pick
 import de.bixilon.minosoft.gui.rendering.wonder.WonderStage
@@ -40,9 +41,7 @@ class SuperheroWonder(stage: WonderStage) : Wonder(stage) {
     private var speed = 0.0f
 
     init {
-        val player = stage.player
-        val spot = player + WonderMath.forward(stage.heading + stage.random.between(-0.3f, 0.3f)) * DISTANCE
-        target = Vec3d(spot.x, (stage.getGround(spot.x, spot.z, player.y) ?: player.y) + 1.3, spot.z)
+        target = stage.findPlace(DISTANCE, 0.3f, 1.3).plus(y = 1.3)
         position = getFallPosition(0.0f)
         stage.play(WonderSounds.CHIME, target, 1.0f, 0.6f)
     }

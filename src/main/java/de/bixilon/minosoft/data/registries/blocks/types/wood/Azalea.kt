@@ -22,10 +22,13 @@ import de.bixilon.minosoft.data.registries.blocks.types.building.StairsBlock
 import de.bixilon.minosoft.data.registries.identified.Namespaces.minecraft
 import de.bixilon.minosoft.data.registries.identified.ResourceLocation
 import de.bixilon.minosoft.data.registries.registries.Registries
+import de.bixilon.minosoft.gui.rendering.tint.TintManager
 
 interface Azalea {
 
     class Leaves(identifier: ResourceLocation = this.identifier, settings: BlockSettings) : LeavesBlock(identifier, settings), Azalea {
+        override fun initTint(manager: TintManager) = Unit // the texture is already colored
+
 
         companion object : BlockFactory<Leaves> {
             override val identifier = minecraft("azalea_leaves")

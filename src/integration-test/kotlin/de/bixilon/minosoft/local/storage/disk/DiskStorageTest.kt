@@ -205,4 +205,16 @@ class DiskStorageTest {
         game.save()
         assertEquals(chunkFiles(), setOf("0.0.nbt"))
     }
+
+    fun `world keeps its seed`() {
+        val session = createSession()
+        assertEquals(DiskStorage(session, path).loadSeed(1234L), 1234L)
+        assertEquals(DiskStorage(session, path).loadSeed(5678L), 1234L)
+    }
+
+    fun `negative seed`() {
+        val session = createSession()
+        assertEquals(DiskStorage(session, path).loadSeed(Long.MIN_VALUE), Long.MIN_VALUE)
+        assertEquals(DiskStorage(session, path).loadSeed(1L), Long.MIN_VALUE)
+    }
 }

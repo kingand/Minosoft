@@ -44,6 +44,7 @@ class DiskStorage(
     private lateinit var chunks: ChunkSerializer
 
     private val playerPath get() = path / "player.nbt"
+    private val worldPath get() = path / "world.nbt"
     private fun getPath(position: ChunkPosition) = path / "chunks" / "${position.x}.${position.z}.nbt"
 
 
@@ -56,6 +57,13 @@ class DiskStorage(
             if (update !is SingleBlockUpdate && update !is ChunkLocalBlockUpdate) return@listen
             synchronized(changed) { changed[update.chunk.position] = update.chunk }
         }
+    }
+
+    @Synchronized
+    override fun loadSeed(seed: Long): Long {
+        read(worldPath) { nbt, _ -> (nbt["seed"] as Number).toLong() }?.let { return it }
+        write(worldPath) { mapOf("seed" to seed) }
+        return seed
     }
 
     @Synchronized

@@ -13,8 +13,6 @@
 
 package de.bixilon.minosoft.local
 
-import de.bixilon.kmath.vec.vec3.d.Vec3d
-import de.bixilon.kutil.concurrent.pool.DefaultThreadPool
 import de.bixilon.kutil.concurrent.schedule.RepeatedTask
 import de.bixilon.kutil.concurrent.schedule.TaskScheduler
 import de.bixilon.kutil.observer.DataObserver.Companion.observed
@@ -43,10 +41,12 @@ import de.bixilon.minosoft.protocol.packets.c2s.play.entity.move.PositionRotatio
 import de.bixilon.minosoft.util.logging.Log
 import de.bixilon.minosoft.util.logging.LogLevels
 import de.bixilon.minosoft.util.logging.LogMessageType
+import kotlin.random.Random
 import kotlin.time.Duration.Companion.seconds
 
 class LocalConnection(
-    val generator: (PlaySession) -> ChunkGenerator,
+    val generator: (PlaySession, seed: Long) -> ChunkGenerator,
+    val seed: Long = Random.nextLong(),
     val storage: (PlaySession) -> WorldStorage,
 ) : ServerConnection {
     override val identifier = "<local>"
@@ -68,7 +68,8 @@ class LocalConnection(
         Log.log(LogMessageType.NETWORK, LogLevels.INFO) { "Establishing local connection" }
         active = true
         this.session = session
-        this.chunks = LocalChunkManager(session, storage.invoke(session), generator.invoke(session))
+        val storage = storage.invoke(session)
+        this.chunks = LocalChunkManager(session, storage, generator.invoke(session, storage.loadSeed(seed)))
 
 
         session.util.resetWorld()
@@ -97,9 +98,9 @@ class LocalConnection(
         Log.log(LogMessageType.NETWORK, LogLevels.INFO) { "Loading local world" }
         chunks.storage.load(session.world)
         if (!chunks.storage.loadPlayer(session.player)) {
-            session.player.physics.forceTeleport(Vec3d(0.5, 20.0, 0.5)) // TODO: teleport on ground (after world is loaded)
+            session.player.physics.forceTeleport(chunks.generator.spawn)
         }
-        DefaultThreadPool += { chunks.update() }
+        chunks.update()
         loaded = true
         TaskScheduler += autosave
         Log.log(LogMessageType.NETWORK, LogLevels.INFO) { "Loaded local world!" }
@@ -121,6 +122,7 @@ class LocalConnection(
     override fun disconnect() {
         if (!active) return
         TaskScheduler -= autosave
+        chunks.stop()
         if (loaded) save()
         active = false
     }

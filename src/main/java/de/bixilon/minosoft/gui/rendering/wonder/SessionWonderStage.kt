@@ -20,7 +20,9 @@ import de.bixilon.minosoft.assets.util.InputStreamUtil.readJson
 import de.bixilon.minosoft.data.chat.message.SimpleChatMessage
 import de.bixilon.minosoft.data.chat.type.DefaultMessageTypes
 import de.bixilon.minosoft.data.entities.StatusEffectInstance
+import de.bixilon.minosoft.data.registries.blocks.state.BlockState
 import de.bixilon.minosoft.data.registries.blocks.state.BlockStateFlags
+import de.bixilon.minosoft.data.registries.blocks.types.wood.LeavesBlock
 import de.bixilon.minosoft.data.registries.effects.attributes.AttributeOperations
 import de.bixilon.minosoft.data.registries.effects.attributes.MinecraftAttributes
 import de.bixilon.minosoft.data.registries.effects.attributes.integrated.IntegratedAttribute
@@ -110,14 +112,18 @@ class SessionWonderStage(
         val chunk = session.world.chunks[BlockPosition(blockX, 0, blockZ).chunkPosition] ?: return null
 
         val dimension = session.world.dimension
+        fun isGround(y: Int) = chunk[BlockPosition(blockX, y, blockZ).inChunkPosition]?.isGround() == true
+
         val top = minOf(floor(y).toInt() + STEP_UP, dimension.maxY)
-        val bottom = maxOf(top - SEARCH_DEPTH, dimension.minY)
-        for (blockY in top downTo bottom) {
-            val state = chunk[BlockPosition(blockX, blockY, blockZ).inChunkPosition] ?: continue
-            if (BlockStateFlags.COLLISIONS !in state.flags && BlockStateFlags.FLUID !in state.flags) continue
-            return blockY + 1.0
+        if (isGround(top)) { // in a hill
+            return (top + 1..minOf(top + SEARCH_HEIGHT, dimension.maxY)).find { !isGround(it) }?.toDouble()
         }
-        return null
+        return (top - 1 downTo maxOf(top - SEARCH_DEPTH, dimension.minY)).find { isGround(it) }?.let { it + 1.0 }
+    }
+
+    private fun BlockState.isGround(): Boolean {
+        if (block is LeavesBlock || block.identifier.path.endsWith("_log")) return false // nobody walks on trees
+        return BlockStateFlags.COLLISIONS in flags || BlockStateFlags.FLUID in flags
     }
 
     /** Brightness of the world, but always a bit magical: Something nobody can see is no surprise */
@@ -151,6 +157,7 @@ class SessionWonderStage(
 
         const val STEP_UP = 3
         const val SEARCH_DEPTH = 48
+        const val SEARCH_HEIGHT = 48
         const val MIN_LIGHT = 0.8f
 
         const val JUMP_AMPLIFIER = 5
